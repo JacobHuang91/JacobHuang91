@@ -5,7 +5,7 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 ## Repositories
 
 <!-- STATS:START -->
-**96** stars · **35** forks · **5** repositories _(last updated 2026-12-10)_
+**96** stars · **35** forks · **5** repositories _(last updated 2026-12-11)_
 
 **Created & Maintained**
 
