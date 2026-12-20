@@ -5,7 +5,7 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 ## Repositories
 
 <!-- STATS:START -->
-**97** stars · **35** forks · **5** repositories _(last updated 2026-12-19)_
+**98** stars · **35** forks · **5** repositories _(last updated 2026-12-20)_
 
 **Created & Maintained**
 
@@ -14,7 +14,7 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 | [twilio-agent-connect-python](https://github.com/twilio/twilio-agent-connect-python) | 18 | 11 |
 | [twilio-agent-connect-typescript](https://github.com/twilio/twilio-agent-connect-typescript) | 18 | 14 |
 | [twilio-agent-connect-aws](https://github.com/twilio/twilio-agent-connect-aws) | 15 | 6 |
-| [twilio-agent-connect-google](https://github.com/twilio/twilio-agent-connect-google) | 6 | 1 |
+| [twilio-agent-connect-google](https://github.com/twilio/twilio-agent-connect-google) | 7 | 1 |
 | [prompt-refiner](https://github.com/JacobHuang91/prompt-refiner) _(archived)_ | 40 | 3 |
 <!-- STATS:END -->
 
