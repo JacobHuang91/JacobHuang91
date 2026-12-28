@@ -16,6 +16,13 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 | [twilio-agent-connect-aws](https://github.com/twilio/twilio-agent-connect-aws) | 15 | 7 |
 | [twilio-agent-connect-google](https://github.com/twilio/twilio-agent-connect-google) | 7 | 1 |
 | [prompt-refiner](https://github.com/JacobHuang91/prompt-refiner) _(archived)_ | 40 | 3 |
+
+**Contributed To**
+
+| Repository | Pull Request | Status |
+| --- | --- | --- |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13034](https://github.com/vllm-project/vllm-omni/pull/13034) \[Bugfix\] Chat: return only the function named in tool_choice | Open |
+|  | [#13009](https://github.com/vllm-project/vllm-omni/pull/13009) \[Bugfix\] Realtime: reject undecodable inline images before they enter the conversation | Open |
 <!-- STATS:END -->
 
 ## Blog

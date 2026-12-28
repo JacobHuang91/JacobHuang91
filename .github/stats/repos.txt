@@ -9,3 +9,4 @@ twilio/twilio-agent-connect-typescript creator
 twilio/twilio-agent-connect-aws creator
 twilio/twilio-agent-connect-google creator
 JacobHuang91/prompt-refiner creator
+vllm-project/vllm-omni contributor

@@ -23,6 +23,7 @@ START_MARKER = "<!-- STATS:START -->"
 END_MARKER = "<!-- STATS:END -->"
 
 API_BASE = "https://api.github.com"
+AUTHOR = "JacobHuang91"
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("ACCESS_TOKEN")
 
 
@@ -63,6 +64,44 @@ def fetch_repo_stats(full_name, role):
     }
 
 
+def fetch_pull_requests(full_name):
+    """Returns AUTHOR's open and merged PRs in a repo, newest first."""
+    query = f"repo:{full_name}+type:pr+author:{AUTHOR}"
+    result = api_get(f"/search/issues?q={query}&sort=created&order=desc&per_page=100")
+    prs = []
+    for item in result["items"]:
+        merged = bool(item["pull_request"].get("merged_at"))
+        if item["state"] == "closed" and not merged:
+            continue
+        prs.append(
+            {
+                "number": item["number"],
+                "title": item["title"],
+                "url": item["html_url"],
+                "status": "merged" if merged else "open",
+            }
+        )
+    return prs
+
+
+def render_contributions(repos):
+    """One table across all contributor repos, a row per PR."""
+    lines = [
+        "| Repository | Pull Request | Status |",
+        "| --- | --- | --- |",
+    ]
+    for r in sorted(repos, key=lambda r: (r["archived"], -r["stars"])):
+        name = f"[{r['name']}]({r['url']})"
+        for pr in r["pull_requests"]:
+            title = pr["title"]
+            for char in "[]|":
+                title = title.replace(char, "\\" + char)
+            link = f"[#{pr['number']}]({pr['url']}) {title}"
+            lines.append(f"| {name} | {link} | {pr['status'].capitalize()} |")
+            name = ""  # name the repo only on its first row
+    return lines
+
+
 def render_table(repos):
     lines = [
         "| Repository | Stars | Forks |",
@@ -77,14 +116,15 @@ def render_table(repos):
 
 
 def render_repositories(repo_stats):
-    total_stars = sum(r["stars"] for r in repo_stats)
-    total_forks = sum(r["forks"] for r in repo_stats)
     creator_repos = [r for r in repo_stats if r["role"] == "creator"]
     contributor_repos = [r for r in repo_stats if r["role"] == "contributor"]
+    # Totals cover creator repos only: an upstream project's stars aren't ours.
+    total_stars = sum(r["stars"] for r in creator_repos)
+    total_forks = sum(r["forks"] for r in creator_repos)
 
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     lines = [
-        f"**{total_stars:,}** stars · **{total_forks:,}** forks · **{len(repo_stats)}** repositories "
+        f"**{total_stars:,}** stars · **{total_forks:,}** forks · **{len(creator_repos)}** repositories "
         f"_(last updated {updated})_",
     ]
 
@@ -94,7 +134,7 @@ def render_repositories(repo_stats):
 
     if contributor_repos:
         lines += ["", "**Contributed To**", ""]
-        lines += render_table(contributor_repos)
+        lines += render_contributions(contributor_repos)
 
     return "\n".join(lines)
 
@@ -124,7 +164,10 @@ def main():
     repo_stats = []
     for full_name, role in repos:
         print(f"Fetching {full_name}...", file=sys.stderr)
-        repo_stats.append(fetch_repo_stats(full_name, role))
+        stats = fetch_repo_stats(full_name, role)
+        if role == "contributor":
+            stats["pull_requests"] = fetch_pull_requests(full_name)
+        repo_stats.append(stats)
 
     update_readme(render_repositories(repo_stats))
     print(f"Updated README.md with stats for {len(repo_stats)} repos", file=sys.stderr)
