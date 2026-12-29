@@ -13,8 +13,9 @@ import re
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 REPOS_FILE = REPO_ROOT / ".github" / "stats" / "repos.txt"
@@ -24,6 +25,8 @@ START_MARKER = "<!-- STATS:START -->"
 END_MARKER = "<!-- STATS:END -->"
 
 API_BASE = "https://api.github.com"
+# Dates on the profile are shown in US Pacific time.
+LOCAL_TZ = ZoneInfo("America/Los_Angeles")
 # Every account whose commits and PRs count as mine (lowercase).
 MY_LOGINS = ("jacobhuang91", "xinghaohuang91")
 # Leading title tags that are safe to hide. Others, such as [WIP], stay.
@@ -82,6 +85,12 @@ def fetch_repo_stats(full_name, role):
     }
 
 
+def local_date(timestamp):
+    """Converts an API timestamp such as 2026-01-02T01:00:00Z to a local date."""
+    moment = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    return moment.astimezone(LOCAL_TZ).strftime("%Y-%m-%d")
+
+
 def fetch_pull_requests(full_name):
     """Returns my open and merged PRs in a repo, newest first."""
     items = []
@@ -100,7 +109,7 @@ def fetch_pull_requests(full_name):
                 "title": item["title"],
                 "url": item["html_url"],
                 "status": "merged" if merged_at else "open",
-                "merged_on": merged_at[:10] if merged_at else "",
+                "merged_on": local_date(merged_at) if merged_at else "",
             }
         )
     return prs
@@ -175,7 +184,7 @@ def render_repositories(repo_stats):
     # Totals cover creator repos only: an upstream project's stars aren't ours.
     total_stars = sum(r["stars"] for r in creator_repos)
 
-    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    updated = datetime.now(LOCAL_TZ).strftime("%Y-%m-%d")
     lines = [
         f"**{total_stars:,}** stars · **{len(creator_repos)}** repositories "
         f"_(last updated {updated})_",
