@@ -24,6 +24,11 @@ END_MARKER = "<!-- STATS:END -->"
 
 API_BASE = "https://api.github.com"
 AUTHOR = "JacobHuang91"
+# GitHub's own colors for PR states.
+STATUS_BADGES = {
+    "merged": "![Merged](https://img.shields.io/badge/Merged-8250df)",
+    "open": "![Open](https://img.shields.io/badge/Open-1a7f37)",
+}
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("ACCESS_TOKEN")
 
 
@@ -70,15 +75,15 @@ def fetch_pull_requests(full_name):
     result = api_get(f"/search/issues?q={query}&sort=created&order=desc&per_page=100")
     prs = []
     for item in result["items"]:
-        merged = bool(item["pull_request"].get("merged_at"))
-        if item["state"] == "closed" and not merged:
+        merged_at = item["pull_request"].get("merged_at")
+        if item["state"] == "closed" and not merged_at:
             continue
         prs.append(
             {
-                "number": item["number"],
                 "title": item["title"],
                 "url": item["html_url"],
-                "status": "merged" if merged else "open",
+                "status": "merged" if merged_at else "open",
+                "merged_on": merged_at[:10] if merged_at else "",
             }
         )
     return prs
@@ -87,17 +92,18 @@ def fetch_pull_requests(full_name):
 def render_contributions(repos):
     """One table across all contributor repos, a row per PR."""
     lines = [
-        "| Repository | Pull Request | Status |",
-        "| --- | --- | --- |",
+        "| Repository | Pull Request | Status | Merged On |",
+        "| --- | --- | --- | --- |",
     ]
     for r in sorted(repos, key=lambda r: (r["archived"], -r["stars"])):
         name = f"[{r['name']}]({r['url']})"
-        for pr in r["pull_requests"]:
+        # Open PRs first, merged after; newest first within each group.
+        for pr in sorted(r["pull_requests"], key=lambda p: p["status"] == "merged"):
             title = pr["title"]
             for char in "[]|":
                 title = title.replace(char, "\\" + char)
-            link = f"[#{pr['number']}]({pr['url']}) {title}"
-            lines.append(f"| {name} | {link} | {pr['status'].capitalize()} |")
+            link = f"[{title}]({pr['url']})"
+            lines.append(f"| {name} | {link} | {STATUS_BADGES[pr['status']]} | {pr['merged_on']} |")
             name = ""  # name the repo only on its first row
     return lines
 

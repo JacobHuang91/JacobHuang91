@@ -19,10 +19,10 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 
 **Contributed To**
 
-| Repository | Pull Request | Status |
-| --- | --- | --- |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13034](https://github.com/vllm-project/vllm-omni/pull/13034) \[Bugfix\] Chat: return only the function named in tool_choice | Merged |
-|  | [#13009](https://github.com/vllm-project/vllm-omni/pull/13009) \[Bugfix\] Realtime: reject undecodable inline images before they enter the conversation | Open |
+| Repository | Pull Request | Status | Merged On |
+| --- | --- | --- | --- |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) | [\[Bugfix\] Realtime: reject undecodable inline images before they enter the conversation](https://github.com/vllm-project/vllm-omni/pull/13009) | ![Open](https://img.shields.io/badge/Open-1a7f37) |  |
+|  | [\[Bugfix\] Chat: return only the function named in tool_choice](https://github.com/vllm-project/vllm-omni/pull/13034) | ![Merged](https://img.shields.io/badge/Merged-8250df) | 2026-12-29 |
 <!-- STATS:END -->
 
 ## Blog
