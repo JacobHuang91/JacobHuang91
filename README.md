@@ -5,7 +5,7 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 ## Repositories
 
 <!-- STATS:START -->
-**98** stars · **37** forks · **5** repositories _(last updated 2026-12-28)_
+**98** stars · **37** forks · **5** repositories _(last updated 2026-12-29)_
 
 **Created & Maintained**
 
@@ -21,7 +21,7 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 
 | Repository | Pull Request | Status |
 | --- | --- | --- |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13034](https://github.com/vllm-project/vllm-omni/pull/13034) \[Bugfix\] Chat: return only the function named in tool_choice | Open |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13034](https://github.com/vllm-project/vllm-omni/pull/13034) \[Bugfix\] Chat: return only the function named in tool_choice | Merged |
 |  | [#13009](https://github.com/vllm-project/vllm-omni/pull/13009) \[Bugfix\] Realtime: reject undecodable inline images before they enter the conversation | Open |
 <!-- STATS:END -->
 
