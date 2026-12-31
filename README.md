@@ -5,15 +5,15 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 ## Repositories
 
 <!-- STATS:START -->
-**99** stars · **5** repositories _(last updated 2026-12-30)_
+**101** stars · **5** repositories _(last updated 2026-12-31)_
 
 **Maintainer**
 
 | Repository | Stars | My Commits |
 | --- | ---: | ---: |
-| [twilio-agent-connect-python](https://github.com/twilio/twilio-agent-connect-python) | 18 | ![Top 1](https://img.shields.io/badge/Top%201-bf8700) 66 |
+| [twilio-agent-connect-python](https://github.com/twilio/twilio-agent-connect-python) | 19 | ![Top 1](https://img.shields.io/badge/Top%201-bf8700) 66 |
 | [twilio-agent-connect-typescript](https://github.com/twilio/twilio-agent-connect-typescript) | 18 | ![Top 2](https://img.shields.io/badge/Top%202-8c959f) 37 |
-| [twilio-agent-connect-aws](https://github.com/twilio/twilio-agent-connect-aws) | 16 | ![Top 1](https://img.shields.io/badge/Top%201-bf8700) 47 |
+| [twilio-agent-connect-aws](https://github.com/twilio/twilio-agent-connect-aws) | 17 | ![Top 1](https://img.shields.io/badge/Top%201-bf8700) 47 |
 | [twilio-agent-connect-google](https://github.com/twilio/twilio-agent-connect-google) | 7 | ![Top 1](https://img.shields.io/badge/Top%201-bf8700) 45 |
 | [prompt-refiner](https://github.com/JacobHuang91/prompt-refiner) _(archived)_ | 40 | ![Top 1](https://img.shields.io/badge/Top%201-bf8700) 93 |
 
