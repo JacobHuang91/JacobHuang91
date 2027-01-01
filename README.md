@@ -5,7 +5,7 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 ## Repositories
 
 <!-- STATS:START -->
-**101** stars · **5** repositories _(last updated 2026-12-31)_
+**101** stars · **5** repositories _(last updated 2027-01-01)_
 
 **Maintainer**
 
@@ -21,7 +21,8 @@ Senior Software Engineer at Twilio, building production AI agent infrastructure.
 
 | Repository | Pull Request | Status |
 | --- | --- | --- |
-| [vllm-omni](https://github.com/vllm-project/vllm-omni) | [Realtime: reject undecodable inline images before they enter the conversation](https://github.com/vllm-project/vllm-omni/pull/13009) | ![Open](https://img.shields.io/badge/Open-1a7f37) |
+| [vllm-omni](https://github.com/vllm-project/vllm-omni) | [Duplex: record a projected stage's stats once](https://github.com/vllm-project/vllm-omni/pull/13591) | ![Open](https://img.shields.io/badge/Open-1a7f37) |
+|  | [Realtime: reject undecodable inline images before they enter the conversation](https://github.com/vllm-project/vllm-omni/pull/13009) | ![Open](https://img.shields.io/badge/Open-1a7f37) |
 |  | [Chat: keep tool calls in audio-only requests](https://github.com/vllm-project/vllm-omni/pull/13330) | ![Merged Dec 30, 2026](https://img.shields.io/badge/Merged%20Dec%2030%2C%202026-8250df) |
 |  | [Chat: return only the function named in tool_choice](https://github.com/vllm-project/vllm-omni/pull/13034) | ![Merged Dec 28, 2026](https://img.shields.io/badge/Merged%20Dec%2028%2C%202026-8250df) |
 <!-- STATS:END -->
